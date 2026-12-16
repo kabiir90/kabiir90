@@ -22,13 +22,18 @@ export const config = {
   excludeLanguages: [],
   maxLanguages: 6,
 
-  // Mirrors the "$ ls ~/stack" panel on the site.
+  // Mirrors the "$ ls ~/stack" panel and the Engineering section on the site.
+  // Optional `note` shows under the directory name.
   stack: [
     { dir: 'frontend', items: ['React', 'Next.js', 'Angular', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3'] },
     { dir: 'backend', items: ['Node.js', 'Express', 'Java', 'Spring Boot', 'PHP', 'Laravel', '.NET'] },
     { dir: 'mobile', items: ['Flutter', 'Dart', 'React Native', 'Expo'] },
     { dir: 'databases', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQL Server', 'Firebase'] },
+    { dir: 'system-design', items: ['Layered architecture', 'MVC', 'SOLID', 'Design patterns', 'REST API design', 'Caching', 'Pagination', 'SQL indexes', 'CDN & ISR'] },
+    { dir: 'infra', items: ['Docker', 'Linux servers', 'CI/CD', 'GitHub Actions', 'Vercel', 'Environments'] },
+    // The site marks Agile as studied, not yet used in a professional Scrum team.
+    { dir: 'agile', note: 'studied', items: ['Scrum', 'Sprints & backlog', 'User stories', 'Retrospectives', 'ISO/IEC 25010'] },
     { dir: 'ecommerce', items: ['Shopify'] },
-    { dir: 'devops', items: ['Docker', 'Linux', 'Git', 'GitHub', 'GitHub Actions', 'Vercel', 'Figma'] },
+    { dir: 'tools', items: ['Git', 'GitHub', 'Figma'] },
   ],
 };

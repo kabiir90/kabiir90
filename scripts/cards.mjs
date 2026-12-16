@@ -32,6 +32,7 @@ export function stack(cfg, T) {
     }).join('');
     return `${r ? `<line x1="${panelX}" x2="${panelX + panelW}" y1="${top}" y2="${top}" stroke="${T.line}"/>` : ''}
 <text x="${panelX + 18}" y="${top + 35}" class="mono" style="font-size:12px;fill:${T.text}">${esc(row.dir)}/ <tspan fill="${T.sub}">${row.items.length}</tspan></text>
+${row.note ? `<text x="${panelX + 18}" y="${top + 53}" class="label" style="font-size:9.5px;fill:${T.accent}">${esc(row.note.toUpperCase())}</text>` : ''}
 ${chipSvg}`;
   }).join('\n');
 

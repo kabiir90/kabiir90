@@ -22,7 +22,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-  <img src="./assets/stack-light.svg" width="100%" alt="The tools I build with. Frontend: React, Next.js, Angular, Vue.js, TypeScript, JavaScript, Tailwind CSS, HTML5, CSS3. Backend: Node.js, Express, Java, Spring Boot, PHP, Laravel, .NET. Mobile: Flutter, Dart, React Native, Expo. Databases: MySQL, PostgreSQL, MongoDB, SQL Server, Firebase. E-commerce: Shopify. DevOps: Docker, Linux, Git, GitHub, GitHub Actions, Vercel, Figma." />
+  <img src="./assets/stack-light.svg" width="100%" alt="The tools I build with. Frontend: React, Next.js, Angular, Vue.js, TypeScript, JavaScript, Tailwind CSS, HTML5, CSS3. Backend: Node.js, Express, Java, Spring Boot, PHP, Laravel, .NET. Mobile: Flutter, Dart, React Native, Expo. Databases: MySQL, PostgreSQL, MongoDB, SQL Server, Firebase. System design: layered architecture, MVC, SOLID, design patterns, REST API design, caching, pagination, SQL indexes, CDN and ISR. Infra: Docker, Linux servers, CI/CD, GitHub Actions, Vercel, environments. Agile (studied): Scrum, sprints and backlog, user stories, retrospectives, ISO/IEC 25010. E-commerce: Shopify. Tools: Git, GitHub, Figma." />
 </picture>
 
 <a href="https://kabiir90.github.io/kabiir90/">
