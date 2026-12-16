@@ -1,25 +1,50 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://www.oulkabir.com/assets/logo_light.png" />
-  <img src="https://www.oulkabir.com/assets/logo_darck.png" width="420" alt="Oulkabir" />
-</picture>
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://www.oulkabir.com/assets/logo_light.png"
+    />
+    <img
+      src="https://www.oulkabir.com/assets/logo_darck.png"
+      width="250"
+      alt="Oulkabir"
+    />
+  </picture>
 
-<a href="https://www.oulkabir.com/"><img src="https://readme-typing-svg.demolab.com?font=Geist+Mono&weight=500&size=18&duration=2600&pause=900&color=6366F1&center=true&vCenter=true&width=520&height=40&lines=%24+oulkabir+--launch;Building+scalable+applications.;Backend+services+%26+APIs.;Automated+software+solutions." alt="$ oulkabir --launch" /></a>
+  <br /><br />
 
-<a href="https://www.oulkabir.com/"><img src="https://img.shields.io/badge/oulkabir.com-0B1120?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>&nbsp;<a href="https://www.linkedin.com/in/mohamed-oulkabir"><img src="https://img.shields.io/badge/LinkedIn-6366F1?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>&nbsp;<a href="mailto:oulkabirmohamed90@gmail.com"><img src="https://img.shields.io/badge/Email-0B1120?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <img
+    src="./assets/profile-console.svg"
+    width="100%"
+    alt="Oulkabir Engineering Console"
+  />
+
+  <br />
+
+  <a href="https://www.oulkabir.com/">
+    <img src="https://img.shields.io/badge/Portfolio-111827?style=for-the-badge&logo=vercel&logoColor=white" />
+  </a>
+  <a href="https://www.linkedin.com/in/mohamed-oulkabir">
+    <img src="https://img.shields.io/badge/LinkedIn-6366F1?style=for-the-badge&logo=linkedin&logoColor=white" />
+  </a>
 
 </div>
 
-<br />
+## Engineering focus
 
-```console
-$ oulkabir --about
+| Applications | Backend & APIs | Automation |
+|:---|:---|:---|
+| Full-stack development | Scalable services | Workflow automation |
 
-  name      Mohamed Oulkabir
-  role      Software Developer
-  focus     Full-Stack Development · Backend & APIs · Web Development
-  builds    scalable applications, backend services, automated software
-  web       https://www.oulkabir.com
+## Development activity
 
-$ █
+<img src="./assets/activity.svg" width="100%" />
+
+## Selected projects
+
+| Project | Focus |
+|:---|:---|
+| [Gestion-Personel](https://github.com/kabiir90/Gestion-Personel) | Personnel management |
+| [shop-app-back](https://github.com/kabiir90/shop-app-back) | Backend architecture |
+| [shop-app-front](https://github.com/kabiir90/shop-app-front) | Frontend development |
