@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="styles.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
     integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
@@ -32,8 +32,9 @@
   <main id="main" class="wrap">
     <section class="intro">
       <p class="kicker">Live telemetry</p>
-      <h1>Mohamed <em>Oulkabir</em></h1>
-      <p class="muted">Software Developer · Casablanca, MA. Public GitHub activity, refreshed daily by a GitHub Action.</p>
+      <h1>Mohamed Oulkabir</h1>
+      <p>Software Developer at <a href="https://maxmind.ma">maxmind.ma</a> · Final-year Master’s student at ESTEM</p>
+      <p class="muted">Public GitHub activity, refreshed daily by a GitHub Action.</p>
       <p class="muted small" id="synced" aria-live="polite">Loading data…</p>
     </section>
 
@@ -49,7 +50,7 @@
     <section class="card" aria-labelledby="h-activity">
       <div class="card__head">
         <div>
-          <p class="kicker">01 — Signal</p>
+          <p class="kicker">01 / Signal</p>
           <h2 id="h-activity">Contribution activity</h2>
           <p class="muted small">Contributions per week</p>
         </div>
@@ -65,14 +66,14 @@
 
     <div class="grid2">
       <section class="card" aria-labelledby="h-rhythm">
-        <p class="kicker">02 — Rhythm</p>
+        <p class="kicker">02 / Rhythm</p>
         <h2 id="h-rhythm">By weekday</h2>
         <p class="muted small">Total contributions per day of the week</p>
         <div class="chart"><canvas id="c-weekday" role="img" aria-label="Bar chart of contributions by weekday"></canvas></div>
         <details><summary>View data as table</summary><div class="table" id="t-weekday"></div></details>
       </section>
       <section class="card" aria-labelledby="h-months">
-        <p class="kicker">03 — Seasons</p>
+        <p class="kicker">03 / Seasons</p>
         <h2 id="h-months">By month</h2>
         <p class="muted small">Total contributions per calendar month</p>
         <div class="chart"><canvas id="c-months" role="img" aria-label="Bar chart of contributions by month"></canvas></div>
@@ -81,7 +82,7 @@
     </div>
 
     <section class="card" aria-labelledby="h-langs">
-      <p class="kicker">04 — Languages</p>
+      <p class="kicker">04 / Languages</p>
       <h2 id="h-langs">Code by language</h2>
       <p class="muted small">Share of bytes across public repositories</p>
       <div class="chart"><canvas id="c-langs" role="img" aria-label="Bar chart of language share"></canvas></div>

@@ -1,23 +1,38 @@
 // Design tokens and SVG primitives shared by every card.
-// One source of truth: change a color here and every card follows.
+// Tokens mirror oulkabir.com (Tailwind/shadcn theme, OKLCH converted to hex):
+// monochrome surfaces, one indigo accent, Space Grotesk + Geist Mono, hairlines.
+// Every card is rendered once per theme; the README picks one per visitor.
 
-export const T = {
-  bg: '#0B1120',
-  panel: '#0F172A',
-  line: '#1E293B',
-  grid: '#1A2540',
-  text: '#E2E8F0',
-  muted: '#94A3B8',
-  accent: '#818CF8',
-  accentStrong: '#6366F1',
-  signal: '#22D3EE',
-  live: '#34D399',
-  // Heatmap: level 0 (empty) + ordinal ramp validated on the dark surface.
-  ramp: ['#161E33', '#4338CA', '#6366F1', '#A5B4FC', '#E0E7FF'],
-  // Embedded per card by fonts.mjs; the rest of each stack is the fallback.
-  sans: "'Geist', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif",
+const FONTS = {
+  sans: "'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
   mono: "'Geist Mono', ui-monospace, SFMono-Regular, Consolas, Menlo, monospace",
-  serif: "'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif",
+};
+
+export const THEMES = {
+  light: {
+    mode: 'light', ...FONTS,
+    bg: '#FFFFFF',      // --background  oklch(100% 0 0)
+    card: '#F8F8F8',    // --card        oklch(98% 0 0)
+    muted: '#F2F2F2',   // --muted       oklch(96% 0 0)
+    line: '#E4E4E4',    // --border      oklch(92% 0 0)
+    frame: '#E4E4E4',
+    text: '#0B0B0B',    // --foreground  oklch(15% 0 0)
+    sub: '#555555',     // --muted-foreground oklch(45% 0 0)
+    accent: '#6C88EA',  // --accent      oklch(65% .15 270)
+    live: '#6C88EA',
+  },
+  dark: {
+    mode: 'dark', ...FONTS,
+    bg: '#050505',      // --background  oklch(8% 0 0), lifted a touch for GitHub dark
+    card: '#0B0B0B',    // --muted       oklch(15% 0 0)
+    muted: '#0B0B0B',
+    line: '#1C1C1C',    // --border      oklch(20% 0 0)
+    frame: '#262626',   // outer edge stays visible on GitHub's #0d1117
+    text: '#EEEEEE',    // --foreground  oklch(95% 0 0)
+    sub: '#8F8F8F',     // --muted-foreground oklch(65% 0 0)
+    accent: '#89A7FF',  // --accent      oklch(75% .15 270)
+    live: '#89A7FF',
+  },
 };
 
 export const esc = (s) =>
@@ -27,36 +42,38 @@ export const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
 // Elements are visible by default; animations only run "from" a hidden state.
 // So with reduced motion (animation: none) everything simply appears.
-const BASE_CSS = `
+const baseCss = (T) => `
   .sans{font-family:${T.sans}} .mono{font-family:${T.mono}}
-  .serif{font-family:${T.serif}}
-  .kicker{font:500 10.5px ${T.mono};letter-spacing:.16em;fill:${T.accent}}
-  .title{font:600 20px ${T.sans};fill:${T.text};letter-spacing:-.01em}
-  .sub{font:400 12.5px ${T.sans};fill:${T.muted}}
-  .meta{font:400 11px ${T.mono};fill:${T.muted};letter-spacing:.02em}
+  .label{font:400 10.5px ${T.mono};letter-spacing:.14em;fill:${T.sub}}
+  .meta{font:400 11px ${T.mono};fill:${T.sub}}
+  .h{font-family:${T.sans};font-weight:700;fill:${T.text};letter-spacing:-.03em}
   .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
   .fade{animation:fade .8s ease both}
   .draw{stroke-dasharray:1;animation:draw 1.8s cubic-bezier(.65,0,.35,1) both}
-  .grow{transform-box:fill-box;transform-origin:left center;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
   .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+  .caret{animation:blink 1.1s steps(1) infinite}
   @keyframes rise{from{opacity:0;transform:translateY(8px)}}
   @keyframes fade{from{opacity:0}}
   @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-  @keyframes grow{from{transform:scaleX(0)}}
-  @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+  @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
+  @keyframes blink{50%{opacity:0}}
   @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 `;
 
-export function svgDoc({ w, h, title, desc, css = '', body }) {
+export function svgDoc(T, { w, h, title, desc, css = '', body }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="t d">
 <title id="t">${esc(title)}</title>
 <desc id="d">${esc(desc)}</desc>
-<style>${BASE_CSS}${css}</style>
-<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="14" fill="${T.bg}" stroke="${T.line}"/>
+<style>${baseCss(T)}${css}</style>
+<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="16" fill="${T.bg}" stroke="${T.frame}"/>
 ${body}
 </svg>
 `;
 }
+
+// "01 / ABOUT" section marker, as on the site.
+export const sectionLabel = (T, x, y, n, text) =>
+  `<text x="${x}" y="${y}" class="label"><tspan fill="${T.accent}">${esc(n)}</tspan> / ${esc(text.toUpperCase())}</text>`;
 
 export const delay = (s) => `style="animation-delay:${s.toFixed(2)}s"`;
 

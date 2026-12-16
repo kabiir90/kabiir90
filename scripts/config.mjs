@@ -1,27 +1,34 @@
 // Profile content you can edit. Numbers and charts come from the GitHub data;
-// everything below is copy and curation.
+// everything below is copy and curation, kept in step with oulkabir.com.
 
 export const config = {
   username: 'kabiir90',
   name: 'Mohamed Oulkabir',
-  role: 'Software Developer',
-  location: 'Casablanca, Morocco',
+  location: 'Casablanca, MA',
+  // Typed into the terminal chip above the name.
+  prompt: 'whoami',
+  // Line under the name; [text, isLink] parts.
+  roleLine: [['Software Developer at ', false], ['maxmind.ma', true], [' · Final-year Master’s student at ESTEM', false]],
 
-  // Typed out in the hero terminal: [command, output]. Keep each under ~48 chars.
-  terminal: [
-    ['--focus', 'backend & APIs · full-stack · automation'],
-    ['--builds', 'scalable apps, services, tooling'],
+  // The site's fact strip.
+  facts: [
+    ['CURRENTLY', 'MaxMind.ma'],
+    ['STUDYING', 'Master’s · ESTEM'],
+    ['EXPERIENCE', '2+ years · pro & freelance'],
+    ['SPEAKS', 'AR · FR · EN · IT'],
   ],
 
-  // Languages hidden from the language panel (e.g. 'HTML' for generated docs).
+  // Languages hidden from the analytics strip (e.g. 'HTML' for generated docs).
   excludeLanguages: [],
   maxLanguages: 6,
 
-  // Icons: api · ui · data · loop · layers · bolt (see scripts/cards.mjs).
+  // Mirrors the "$ ls ~/stack" panel on the site.
   stack: [
-    { layer: 'Backend', note: 'APIs & services', icon: 'api', items: ['Node.js', 'Express', 'C# / .NET', 'REST APIs'] },
-    { layer: 'Frontend', note: 'interfaces', icon: 'ui', items: ['TypeScript', 'React', 'Angular', 'Vite', 'HTML/CSS'] },
-    { layer: 'Data', note: 'storage & queries', icon: 'data', items: ['MongoDB', 'SQL'] },
-    { layer: 'Delivery', note: 'workflow & tooling', icon: 'loop', items: ['Git', 'GitHub Actions', 'Shell', 'Claude Code'] },
+    { dir: 'frontend', items: ['React', 'Next.js', 'Angular', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3'] },
+    { dir: 'backend', items: ['Node.js', 'Express', 'Java', 'Spring Boot', 'PHP', 'Laravel', '.NET'] },
+    { dir: 'mobile', items: ['Flutter', 'Dart', 'React Native', 'Expo'] },
+    { dir: 'databases', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQL Server', 'Firebase'] },
+    { dir: 'ecommerce', items: ['Shopify'] },
+    { dir: 'devops', items: ['Docker', 'Linux', 'Git', 'GitHub', 'GitHub Actions', 'Vercel', 'Figma'] },
   ],
 };

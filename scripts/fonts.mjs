@@ -1,16 +1,15 @@
 // Embeds web fonts into an SVG so they render inside GitHub's <img> sandbox,
 // which blocks external font URLs. Each family is requested from Google Fonts
 // subset to only the characters the card uses, so a face costs a few KB.
-// Fonts: Geist, Geist Mono, Instrument Serif — all SIL Open Font License 1.1.
+// Fonts: Space Grotesk and Geist Mono (as on oulkabir.com) — SIL Open Font License 1.1.
 // On any failure the card keeps its system-font fallbacks; nothing breaks.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export const FAMILIES = {
-  sans: { name: 'Geist', query: 'Geist:wght@400;500;600;700' },
+  sans: { name: 'Space Grotesk', query: 'Space+Grotesk:wght@400;500;600;700' },
   mono: { name: 'Geist Mono', query: 'Geist+Mono:wght@400;500;600' },
-  serif: { name: 'Instrument Serif', query: 'Instrument+Serif:ital@0;1' },
 };
 
 // A modern UA makes Google Fonts answer with woff2.

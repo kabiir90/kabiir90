@@ -9,6 +9,7 @@ import { collect } from './data.mjs';
 import { hero, analytics } from './charts.mjs';
 import { stack } from './cards.mjs';
 import { embedFonts } from './fonts.mjs';
+import { THEMES } from './theme.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -28,11 +29,12 @@ async function main() {
 
   const fontCache = join(root, '.cache', 'fonts');
   const withFonts = (svg, families) => embedFonts(svg, families, { cacheDir: fontCache });
-  const files = {
-    'assets/hero.svg': await withFonts(hero(data, config), ['serif', 'sans', 'mono']),
-    'assets/stack.svg': await withFonts(stack(config), ['sans', 'mono']),
-    'assets/analytics.svg': await withFonts(analytics(data), ['sans', 'mono']),
-  };
+  const files = {};
+  for (const T of Object.values(THEMES)) {
+    files[`assets/hero-${T.mode}.svg`] = await withFonts(hero(data, config, T), ['sans', 'mono']);
+    files[`assets/stack-${T.mode}.svg`] = await withFonts(stack(config, T), ['sans', 'mono']);
+    files[`assets/analytics-${T.mode}.svg`] = await withFonts(analytics(data, T), ['sans', 'mono']);
+  }
 
   files['docs/data.json'] = JSON.stringify({
     generatedAt: data.generatedAt,

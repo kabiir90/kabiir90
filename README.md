@@ -2,23 +2,36 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://www.oulkabir.com/assets/logo_light.png" />
-  <img src="https://www.oulkabir.com/assets/logo_darck.png" width="320" alt="Oulkabir" />
+  <img src="https://www.oulkabir.com/assets/logo_darck.png" width="300" alt="Oulkabir" />
 </picture>
 
 <br />
 
-<a href="https://www.oulkabir.com/"><img src="https://img.shields.io/badge/oulkabir.com-0B1120?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>&nbsp;<a href="https://www.linkedin.com/in/mohamed-oulkabir"><img src="https://img.shields.io/badge/LinkedIn-6366F1?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>&nbsp;<a href="mailto:oulkabirmohamed90@gmail.com"><img src="https://img.shields.io/badge/Email-0B1120?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<a href="https://www.oulkabir.com/"><img src="https://img.shields.io/badge/oulkabir.com-0B0B0B?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>&nbsp;<a href="https://www.linkedin.com/in/mohamed-oulkabir"><img src="https://img.shields.io/badge/LinkedIn-6C88EA?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>&nbsp;<a href="mailto:oulkabirmohamed90@gmail.com"><img src="https://img.shields.io/badge/Email-0B0B0B?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 
 </div>
 
 <br />
 
-<img src="./assets/hero.svg" width="100%" alt="Mohamed Oulkabir, Software Developer in Casablanca. Focus: backend and APIs, full-stack, automation. Headline GitHub numbers for the past year, refreshed daily." />
+<a href="https://www.oulkabir.com/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+  <img src="./assets/hero-light.svg" width="100%" alt="Mohamed Oulkabir. Software Developer at maxmind.ma, final-year Master's student at ESTEM. Currently MaxMind.ma; studying Master's at ESTEM; 2+ years pro and freelance; speaks Arabic, French, English, Italian." />
+</picture>
+</a>
 
-<img src="./assets/stack.svg" width="100%" alt="Stack by layer. Backend: Node.js, Express, C# and .NET, REST APIs. Frontend: TypeScript, React, Angular, Vite, HTML and CSS. Data: MongoDB, SQL. Delivery: Git, GitHub Actions, Shell, Claude Code." />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+  <img src="./assets/stack-light.svg" width="100%" alt="The tools I build with. Frontend: React, Next.js, Angular, Vue.js, TypeScript, JavaScript, Tailwind CSS, HTML5, CSS3. Backend: Node.js, Express, Java, Spring Boot, PHP, Laravel, .NET. Mobile: Flutter, Dart, React Native, Expo. Databases: MySQL, PostgreSQL, MongoDB, SQL Server, Firebase. E-commerce: Shopify. DevOps: Docker, Linux, Git, GitHub, GitHub Actions, Vercel, Figma." />
+</picture>
 
-<a href="https://kabiir90.github.io/kabiir90/"><img src="./assets/analytics.svg" width="100%" alt="Contribution analytics for the past 12 months: weekly activity with peak and average, weekly rhythm, top languages and consistency. Opens the interactive dashboard." /></a>
+<a href="https://kabiir90.github.io/kabiir90/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/analytics-dark.svg" />
+  <img src="./assets/analytics-light.svg" width="100%" alt="GitHub activity over the past 12 months: total contributions, active days, longest streak, busiest day, top language and a weekly activity chart. Refreshed daily." />
+</picture>
+</a>
 
 <div align="center">
-<sub>Charts regenerate daily from public GitHub data · <a href="https://kabiir90.github.io/kabiir90/">interactive dashboard</a> · <a href="./scripts">source</a></sub>
+<sub>Cards regenerate daily from public GitHub data · <a href="https://kabiir90.github.io/kabiir90/">interactive dashboard</a> · <a href="./scripts">source</a></sub>
 </div>

@@ -68,8 +68,8 @@
   function renderWeekly(weeks) {
     const ctx = $('c-weekly').getContext('2d');
     const fill = ctx.createLinearGradient(0, 0, 0, 300);
-    fill.addColorStop(0, 'rgba(99,102,241,.45)');
-    fill.addColorStop(1, 'rgba(99,102,241,0)');
+    fill.addColorStop(0, `${C.accent}38`); // accent at ~22% alpha
+    fill.addColorStop(1, `${C.accent}00`);
     const opts = baseOptions();
     opts.plugins.tooltip.callbacks = {
       title: (items) => `Week of ${shortDate(weeklySlice[items[0].dataIndex].start)}`,

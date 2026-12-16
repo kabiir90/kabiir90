@@ -1,28 +1,44 @@
-/* Tokens mirror scripts/theme.mjs so the dashboard and the README cards match. */
+/* Tokens mirror scripts/theme.mjs and oulkabir.com: monochrome + one indigo accent. */
 :root {
-  color-scheme: dark;
-  --bg: #0b1120;
-  --page: #070b16;
-  --panel: #0f172a;
-  --line: #1e293b;
-  --grid: #1a2540;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --accent: #818cf8;
-  --accent-strong: #6366f1;
-  --signal: #22d3ee;
-  --live: #34d399;
-  --danger: #f87171;
+  color-scheme: light;
+  --page: #ffffff;
+  --bg: #ffffff;
+  --panel: #f8f8f8;
+  --line: #e4e4e4;
+  --grid: #efefef;
+  --text: #0b0b0b;
+  --muted: #555555;
+  --accent: #6c88ea;
+  --accent-strong: #cfcfcf; /* regular bars */
+  --signal: #6c88ea;        /* highlighted bar, focus ring */
+  --live: #6c88ea;
+  --danger: #dc2626;
   --radius: 14px;
   --space: 16px;
-  --sans: 'Geist', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
-  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #050505;
+    --bg: #050505;
+    --panel: #0b0b0b;
+    --line: #1c1c1c;
+    --grid: #151515;
+    --text: #eeeeee;
+    --muted: #8f8f8f;
+    --accent: #89a7ff;
+    --accent-strong: #3a3a3a;
+    --signal: #89a7ff;
+    --live: #89a7ff;
+    --danger: #f87171;
+  }
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.55 var(--sans); }
-a { color: var(--accent); }
+a { color: var(--text); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 6px; }
 .wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
 .muted { color: var(--muted); }
@@ -33,15 +49,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .top { border-bottom: 1px solid var(--line); background: var(--bg); }
 .top__row { display: flex; justify-content: space-between; align-items: center; min-height: 56px; gap: var(--space); }
 .brand { margin: 0; font: 600 14px var(--mono); }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--live); margin-right: 6px; box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); animation: ping 2.4s infinite; }
-@keyframes ping { to { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); } }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--live); margin-right: 6px; animation: ping 2.4s infinite; }
+@keyframes ping { 50% { opacity: .35; } }
 nav { display: flex; gap: var(--space); }
 nav a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 8px 2px; }
 nav a:hover { color: var(--text); }
 
 .intro { padding: 40px 0 24px; }
-.intro h1 { margin: 6px 0 8px; font: 400 clamp(44px, 7vw, 72px)/1 var(--serif); letter-spacing: -.01em; }
-.intro h1 em { background: linear-gradient(90deg, var(--accent), var(--signal)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+.intro h1 { margin: 10px 0 10px; font: 700 clamp(40px, 6.5vw, 68px)/1.02 var(--sans); letter-spacing: -.035em; }
 .intro p { margin: 0 0 4px; }
 .kicker { margin: 0; font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 
@@ -64,7 +79,7 @@ nav a:hover { color: var(--text); }
 
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; padding: 3px; background: var(--panel); }
 .seg button { font: 600 12px var(--mono); color: var(--muted); background: none; border: 0; border-radius: 7px; padding: 8px 12px; min-width: 44px; min-height: 36px; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--accent-strong); color: #fff; }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--page); }
 
 details { margin-top: 14px; }
 summary { cursor: pointer; color: var(--muted); font: 500 12px var(--mono); padding: 6px 0; }

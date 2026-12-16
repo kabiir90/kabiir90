@@ -1,51 +1,62 @@
-// Curated card: the stack, grouped by layer, from config.mjs.
-import { T, esc, svgDoc, delay } from './theme.mjs';
+// Stack card: mirrors the "$ ls ~/stack" panel on oulkabir.com —
+// a terminal bar, one row per directory, chips that wrap.
+import { esc, svgDoc, delay, sectionLabel } from './theme.mjs';
 
-// Original monoline icon set, 24×24 grid, drawn stroke-by-stroke on load.
-export const ICONS = {
-  api: ['M8 6 3 12l5 6', 'M16 6l5 6-5 6', 'M13.5 4l-3 16'],
-  data: ['M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z', 'M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6', 'M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'],
-  ui: ['M3 5h18v14H3z', 'M3 9h18', 'M7 12h5v4H7z', 'M15 12h3', 'M15 15h3'],
-  bolt: ['M13 2 4 14h7l-1 8 9-12h-7l1-8z'],
-  layers: ['M12 2.5l9 5-9 5-9-5z', 'M3 12l9 5 9-5', 'M3 16.5l9 5 9-5'],
-  loop: ['M18 9a3 3 0 1 1 0 6c-2.5 0-3.5-6-6-6s-3.5 6-6 6a3 3 0 1 1 0-6c2.5 0 3.5 6 6 6s3.5-6 6-6z'],
-};
+const W = 840, PAD = 32, MONO_CH = 0.6;
 
-const icon = (name, x, y, d0, scale = 1) =>
-  `<g transform="translate(${x} ${y}) scale(${scale})" fill="none" stroke="${T.accent}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-${(ICONS[name] ?? ICONS.api).map((d, i) => `<path d="${d}" pathLength="1" class="draw" ${delay(d0 + i * 0.12)}/>`).join('')}
-</g>`;
+export function stack(cfg, T) {
+  const panelX = PAD, panelW = W - PAD * 2, barH = 36;
+  const chipX0 = panelX + 168, chipX1 = panelX + panelW - 18, chipH = 26, gap = 8, fs = 11.5;
+  const panelY = 112;
 
-export function stack(cfg) {
-  const W = 840, PAD = 32, rowH = 46, y0 = 70, chipX = 236, charW = 7.3;
-  const H = y0 + cfg.stack.length * rowH + 20;
-  let n = 0;
+  let y = panelY + barH, n = 0;
   const rows = cfg.stack.map((row, r) => {
-    const y = y0 + r * rowH;
-    let x = chipX;
-    const chips = row.items.map((item) => {
-      const w = Math.round(item.length * charW + 24);
-      const out = `<g class="rise" ${delay(0.3 + n++ * 0.035)}>
-  <rect x="${x}" y="${y + 7}" width="${w}" height="28" rx="8" fill="${T.panel}" stroke="${T.line}"/>
-  <text x="${x + 12}" y="${y + 25}" class="mono" style="font-size:12px;fill:${T.text}">${esc(item)}</text>
+    // Lay chips out left to right, wrapping inside the row.
+    const chips = [];
+    let x = chipX0, line = 0;
+    for (const item of row.items) {
+      const w = Math.ceil(item.length * fs * MONO_CH) + 22;
+      if (x + w > chipX1 && x > chipX0) { x = chipX0; line++; }
+      chips.push({ item, x, line, w });
+      x += w + gap;
+    }
+    const rowH = 18 * 2 + (line + 1) * chipH + line * gap;
+    const top = y;
+    y += rowH;
+    const chipSvg = chips.map((ch) => {
+      const cy = top + 18 + ch.line * (chipH + gap);
+      return `<g class="rise" ${delay(0.3 + n++ * 0.025)}>
+  <rect x="${ch.x}" y="${cy}" width="${ch.w}" height="${chipH}" rx="6" fill="${T.bg}" stroke="${T.line}"/>
+  <text x="${ch.x + 11}" y="${cy + 17}" class="mono" style="font-size:${fs}px;fill:${T.text}">${esc(ch.item)}</text>
 </g>`;
-      x += w + 8;
-      return out;
     }).join('');
-    return `${r ? `<line x1="${PAD}" x2="${W - PAD}" y1="${y}" y2="${y}" stroke="${T.grid}"/>` : ''}
-<rect x="${PAD}" y="${y + 7}" width="28" height="28" rx="8" fill="${T.panel}" stroke="${T.line}"/>
-${icon(row.icon, PAD + 6, y + 13, 0.2 + r * 0.1, 0.667)}
-<text x="${PAD + 42}" y="${y + 20}" class="sans" style="font-size:13.5px;font-weight:600;fill:${T.text}">${esc(row.layer)}</text>
-<text x="${PAD + 42}" y="${y + 36}" class="meta" style="font-size:10.5px">${esc(row.note)}</text>
-${chips}`;
+    return `${r ? `<line x1="${panelX}" x2="${panelX + panelW}" y1="${top}" y2="${top}" stroke="${T.line}"/>` : ''}
+<text x="${panelX + 18}" y="${top + 35}" class="mono" style="font-size:12px;fill:${T.text}">${esc(row.dir)}/ <tspan fill="${T.sub}">${row.items.length}</tspan></text>
+${chipSvg}`;
   }).join('\n');
 
-  return svgDoc({
-    w: W, h: H,
-    title: 'Tech stack',
-    desc: cfg.stack.map((s) => `${s.layer} (${s.note}): ${s.items.join(', ')}`).join('. '),
-    body: `<g class="rise"><text x="${PAD}" y="${PAD + 4}" class="kicker">STACK</text>
-<text x="${PAD + 58}" y="${PAD + 4}" class="meta">what I build with, by layer</text></g>
-${rows}`,
+  const panelH = y - panelY;
+  const H = panelY + panelH + PAD;
+  const total = cfg.stack.reduce((s, r) => s + r.items.length, 0);
+
+  const body = `
+<defs><clipPath id="panel"><rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="12"/></clipPath></defs>
+<g class="rise">
+  ${sectionLabel(T, PAD, PAD + 12, '01', 'Stack')}
+  <text x="${PAD - 2}" y="${PAD + 58}" class="h" style="font-size:32px">The tools I build with.</text>
+</g>
+<g clip-path="url(#panel)">
+  <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" fill="${T.card}"/>
+  <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${barH}" fill="${T.muted}"/>
+  <line x1="${panelX}" x2="${panelX + panelW}" y1="${panelY + barH}" y2="${panelY + barH}" stroke="${T.line}"/>
+  <text x="${panelX + 18}" y="${panelY + 23}" class="mono" style="font-size:12px;fill:${T.sub}"><tspan fill="${T.accent}">$</tspan> ls ~/stack <tspan dx="6">· ${total} tools</tspan></text>
+${rows}
+</g>
+<rect x="${panelX + 0.5}" y="${panelY + 0.5}" width="${panelW - 1}" height="${panelH - 1}" rx="12" fill="none" stroke="${T.line}"/>`;
+
+  return svgDoc(T, {
+    w: W, h: H, body,
+    title: 'The tools I build with',
+    desc: cfg.stack.map((s) => `${s.dir}: ${s.items.join(', ')}`).join('. '),
   });
 }
