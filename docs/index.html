@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mohamed Oulkabir · GitHub telemetry</title>
+  <meta name="description" content="Live GitHub analytics for Mohamed Oulkabir (kabiir90): weekly activity, rhythm, consistency and languages, refreshed daily." />
+  <link rel="canonical" href="https://kabiir90.github.io/kabiir90/" />
+  <meta property="og:title" content="Mohamed Oulkabir · GitHub telemetry" />
+  <meta property="og:description" content="Weekly activity, rhythm, consistency and languages, refreshed daily from GitHub." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+    integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top__row">
+      <p class="brand"><span class="dot" aria-hidden="true"></span> oulkabir <span class="muted">/ telemetry</span></p>
+      <nav aria-label="External links">
+        <a href="https://github.com/kabiir90">GitHub</a>
+        <a href="https://www.oulkabir.com/">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <p class="kicker">Live telemetry</p>
+      <h1>Mohamed Oulkabir</h1>
+      <p class="muted">Software Developer · Casablanca, MA. Public GitHub activity, refreshed daily by a GitHub Action.</p>
+      <p class="muted small" id="synced" aria-live="polite">Loading data…</p>
+    </section>
+
+    <div id="error" class="error" role="alert" hidden>
+      <p><strong>Couldn't load the analytics data.</strong> <span id="error-msg"></span></p>
+      <button type="button" id="retry">Try again</button>
+    </div>
+
+    <section aria-label="Key figures">
+      <dl class="kpis" id="kpis" aria-busy="true"></dl>
+    </section>
+
+    <section class="card" aria-labelledby="h-activity">
+      <div class="card__head">
+        <div>
+          <p class="kicker">01 — Signal</p>
+          <h2 id="h-activity">Contribution activity</h2>
+          <p class="muted small">Contributions per week</p>
+        </div>
+        <div class="seg" role="group" aria-label="Time range">
+          <button type="button" data-range="13" aria-pressed="false">3M</button>
+          <button type="button" data-range="26" aria-pressed="false">6M</button>
+          <button type="button" data-range="all" aria-pressed="true">12M</button>
+        </div>
+      </div>
+      <div class="chart chart--tall"><canvas id="c-weekly" role="img" aria-label="Line chart of weekly contributions"></canvas></div>
+      <details><summary>View data as table</summary><div class="table" id="t-weekly"></div></details>
+    </section>
+
+    <div class="grid2">
+      <section class="card" aria-labelledby="h-rhythm">
+        <p class="kicker">02 — Rhythm</p>
+        <h2 id="h-rhythm">By weekday</h2>
+        <p class="muted small">Total contributions per day of the week</p>
+        <div class="chart"><canvas id="c-weekday" role="img" aria-label="Bar chart of contributions by weekday"></canvas></div>
+        <details><summary>View data as table</summary><div class="table" id="t-weekday"></div></details>
+      </section>
+      <section class="card" aria-labelledby="h-months">
+        <p class="kicker">03 — Seasons</p>
+        <h2 id="h-months">By month</h2>
+        <p class="muted small">Total contributions per calendar month</p>
+        <div class="chart"><canvas id="c-months" role="img" aria-label="Bar chart of contributions by month"></canvas></div>
+        <details><summary>View data as table</summary><div class="table" id="t-months"></div></details>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="h-langs">
+      <p class="kicker">04 — Languages</p>
+      <h2 id="h-langs">Code by language</h2>
+      <p class="muted small">Share of bytes across public repositories</p>
+      <div class="chart"><canvas id="c-langs" role="img" aria-label="Bar chart of language share"></canvas></div>
+      <details><summary>View data as table</summary><div class="table" id="t-langs"></div></details>
+    </section>
+  </main>
+
+  <footer class="wrap foot muted small">
+    Generated from public GitHub data · source in <a href="https://github.com/kabiir90/kabiir90/tree/main/scripts">/scripts</a>
+  </footer>
+</body>
+</html>
