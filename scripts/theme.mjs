@@ -14,8 +14,10 @@ export const T = {
   live: '#34D399',
   // Heatmap: level 0 (empty) + ordinal ramp validated on the dark surface.
   ramp: ['#161E33', '#4338CA', '#6366F1', '#A5B4FC', '#E0E7FF'],
-  sans: "'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif",
-  mono: "ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace",
+  // Embedded per card by fonts.mjs; the rest of each stack is the fallback.
+  sans: "'Geist', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif",
+  mono: "'Geist Mono', ui-monospace, SFMono-Regular, Consolas, Menlo, monospace",
+  serif: "'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif",
 };
 
 export const esc = (s) =>
@@ -27,10 +29,11 @@ export const fmt = (n) => Math.round(n).toLocaleString('en-US');
 // So with reduced motion (animation: none) everything simply appears.
 const BASE_CSS = `
   .sans{font-family:${T.sans}} .mono{font-family:${T.mono}}
-  .kicker{font:600 11px ${T.mono};letter-spacing:.14em;fill:${T.accent}}
-  .title{font:600 19px ${T.sans};fill:${T.text}}
+  .serif{font-family:${T.serif}}
+  .kicker{font:500 10.5px ${T.mono};letter-spacing:.16em;fill:${T.accent}}
+  .title{font:600 20px ${T.sans};fill:${T.text};letter-spacing:-.01em}
   .sub{font:400 12.5px ${T.sans};fill:${T.muted}}
-  .meta{font:500 11px ${T.mono};fill:${T.muted};letter-spacing:.04em}
+  .meta{font:400 11px ${T.mono};fill:${T.muted};letter-spacing:.02em}
   .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
   .fade{animation:fade .8s ease both}
   .draw{stroke-dasharray:1;animation:draw 1.8s cubic-bezier(.65,0,.35,1) both}
@@ -53,15 +56,6 @@ export function svgDoc({ w, h, title, desc, css = '', body }) {
 ${body}
 </svg>
 `;
-}
-
-// Kicker + title + subtitle block used at the top of every card.
-export function header({ x = 28, y = 34, kicker, title, sub, right }) {
-  return `<g class="rise">
-  <text x="${x}" y="${y}" class="kicker">${esc(kicker)}</text>
-  <text x="${x}" y="${y + 26}" class="title">${esc(title)}</text>
-  ${sub ? `<text x="${x}" y="${y + 46}" class="sub">${esc(sub)}</text>` : ''}
-</g>${right ?? ''}`;
 }
 
 export const delay = (s) => `style="animation-delay:${s.toFixed(2)}s"`;
@@ -95,20 +89,4 @@ export function niceMax(v) {
   if (v <= 0) return 1;
   const p = 10 ** Math.floor(Math.log10(v));
   return [1, 2, 2.5, 5, 10].map((k) => k * p).find((k) => k >= v);
-}
-
-export function wrap(text, maxChars, maxLines) {
-  const words = String(text).split(/\s+/).filter(Boolean);
-  const lines = [];
-  let cur = '';
-  for (const w of words) {
-    if ((cur + ' ' + w).trim().length > maxChars) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim();
-  }
-  if (cur) lines.push(cur);
-  if (lines.length > maxLines) {
-    const kept = lines.slice(0, maxLines);
-    kept[maxLines - 1] = kept[maxLines - 1].slice(0, maxChars - 1).replace(/\s+\S*$/, '') + '…';
-    return kept;
-  }
-  return lines;
 }

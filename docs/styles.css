@@ -15,8 +15,9 @@
   --danger: #f87171;
   --radius: 14px;
   --space: 16px;
-  --sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  --sans: 'Geist', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -39,7 +40,8 @@ nav a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 8p
 nav a:hover { color: var(--text); }
 
 .intro { padding: 40px 0 24px; }
-.intro h1 { margin: 4px 0 6px; font-size: clamp(26px, 4vw, 34px); letter-spacing: -.01em; }
+.intro h1 { margin: 6px 0 8px; font: 400 clamp(44px, 7vw, 72px)/1 var(--serif); letter-spacing: -.01em; }
+.intro h1 em { background: linear-gradient(90deg, var(--accent), var(--signal)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
 .intro p { margin: 0 0 4px; }
 .kicker { margin: 0; font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 
