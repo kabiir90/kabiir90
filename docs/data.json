@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T13:57:33.620Z",
+  "generatedAt": "2026-12-17T09:44:15.295Z",
   "user": {
     "login": "kabiir90",
     "name": "Mohamed Oulkabir",
@@ -9,15 +9,15 @@
     "createdAt": "2024-05-29T09:03:45Z"
   },
   "calendar": {
-    "total": 4122,
-    "activeDays": 234,
-    "totalDays": 368,
-    "avgPerActiveDay": 17.615384615384617,
+    "total": 4125,
+    "activeDays": 235,
+    "totalDays": 369,
+    "avgPerActiveDay": 17.5531914893617,
     "best": {
       "date": "2026-06-10",
       "count": 182
     },
-    "current": 1,
+    "current": 2,
     "longest": 33,
     "longestEnd": "2026-07-17",
     "weeks": [
@@ -231,15 +231,15 @@
       },
       {
         "start": "2026-12-13",
-        "count": 7
+        "count": 10
       }
     ],
     "weekday": [
       212,
       911,
       836,
-      754,
-      673,
+      756,
+      674,
       505,
       231
     ],
@@ -294,49 +294,49 @@
       },
       {
         "month": "2026-12",
-        "count": 98
+        "count": 101
       }
     ],
     "range": {
       "from": "2025-12-14",
-      "to": "2026-12-16"
+      "to": "2026-12-17"
     }
   },
   "languages": [
     {
       "name": "HTML",
       "bytes": 2742824,
-      "pct": 47.846198529982544
+      "pct": 47.892933653990376
     },
     {
       "name": "Python",
       "bytes": 871351,
-      "pct": 15.199966507256324
+      "pct": 15.214813503286456
     },
     {
       "name": "JavaScript",
-      "bytes": 684717,
-      "pct": 11.94429738067556
+      "bytes": 679123,
+      "pct": 11.858286489362388
     },
     {
       "name": "CSS",
       "bytes": 645326,
-      "pct": 11.257155367081342
+      "pct": 11.268151111115769
     },
     {
       "name": "TypeScript",
       "bytes": 625465,
-      "pct": 10.910697355556001
+      "pct": 10.921354686955157
     },
     {
       "name": "Shell",
       "bytes": 73454,
-      "pct": 1.28134166349038
+      "pct": 1.28259325010289
     },
     {
       "name": "Other",
       "bytes": 89448,
-      "pct": 1.5603431959578447
+      "pct": 1.5618673051869647
     }
   ]
 }
