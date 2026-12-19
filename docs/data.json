@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:30:31.966Z",
+  "generatedAt": "2026-12-19T09:08:43.958Z",
   "user": {
     "login": "kabiir90",
     "name": "Mohamed Oulkabir",
@@ -11,13 +11,13 @@
   "calendar": {
     "total": 4129,
     "activeDays": 236,
-    "totalDays": 370,
+    "totalDays": 371,
     "avgPerActiveDay": 17.49576271186441,
     "best": {
       "date": "2026-06-10",
       "count": 182
     },
-    "current": 2,
+    "current": 0,
     "longest": 33,
     "longestEnd": "2026-07-17",
     "weeks": [
@@ -299,7 +299,7 @@
     ],
     "range": {
       "from": "2025-12-14",
-      "to": "2026-12-18"
+      "to": "2026-12-19"
     }
   },
   "languages": [
