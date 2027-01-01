@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T10:47:55.700Z",
+  "generatedAt": "2027-01-01T10:58:51.049Z",
   "user": {
     "login": "kabiir90",
     "name": "Mohamed Oulkabir",
@@ -9,10 +9,10 @@
     "createdAt": "2024-05-29T09:03:45Z"
   },
   "calendar": {
-    "total": 4235,
+    "total": 4236,
     "activeDays": 242,
-    "totalDays": 369,
-    "avgPerActiveDay": 17.5,
+    "totalDays": 370,
+    "avgPerActiveDay": 17.50413223140496,
     "best": {
       "date": "2026-06-10",
       "count": 182
@@ -231,7 +231,7 @@
       },
       {
         "start": "2026-12-27",
-        "count": 17
+        "count": 18
       }
     ],
     "weekday": [
@@ -239,7 +239,7 @@
       956,
       857,
       766,
-      693,
+      694,
       518,
       233
     ],
@@ -294,12 +294,16 @@
       },
       {
         "month": "2026-12",
-        "count": 224
+        "count": 225
+      },
+      {
+        "month": "2027-01",
+        "count": 0
       }
     ],
     "range": {
       "from": "2025-12-28",
-      "to": "2026-12-31"
+      "to": "2027-01-01"
     }
   },
   "languages": [
